@@ -111,6 +111,7 @@ class FrontendTranslator
     {
         $nameToCode = [
             'afrikaans' => 'af',
+            'albanian' => 'sq',
             'arabic' => 'ar',
             'belgianflemish' => '',
             'bosnian' => 'bs',
