@@ -77,7 +77,7 @@ class FrontendTranslator
     {
         $intlFormats = [
             // Day
-            'd' => 'd',     // 08
+            'd' => 'dd',    // 08
             'D' => 'eee',   // Mon
             'j' => 'd',     // 8
             'l' => 'EEEE',  // Monday
