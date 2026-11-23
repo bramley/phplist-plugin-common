@@ -138,7 +138,9 @@ class CommonPlugin extends phplistPlugin
      */
     public function logout()
     {
-        global $I18N, $plugins, $tables;
+        global $I18N, $plugins;
+
+        $changes = false;
 
         foreach ($plugins as $piName => $pi) {
             $languageFile = sprintf('%slan/translations_%s.php', $pi->coderoot, $I18N->language);
@@ -153,42 +155,28 @@ class CommonPlugin extends phplistPlugin
             $modified = filemtime($languageFile);
 
             if ($lastUpdate == '' || $lastUpdate < $modified) {
-                $changed = false;
-                $translations = require $languageFile;
-
-                foreach ($translations as $t) {
-                    /*
-                     * Add translation if it does not already exist
-                     */
-                    $original = sql_escape($t[0]);
-                    $translation = sql_escape($t[1]);
-                    $query = <<<END
-                        INSERT IGNORE INTO {$tables['i18n']}
-                        (lan, original, translation)
-                        VALUES ('$I18N->language', '$original', '$translation')
-END;
-                    Sql_Query($query);
-
-                    if (Sql_Affected_Rows() > 0) {
-                        $changed = true;
-                    } else {
-                        /*
-                         * Update translation if it has changed
-                         */
-                        $query = <<<END
-                            UPDATE {$tables['i18n']}
-                            SET translation = '$translation'
-                            WHERE lan = '$I18N->language' AND original = '$original' AND translation != '$translation'
-END;
-                        Sql_Query($query);
-                        $changed = $changed || Sql_Affected_Rows() > 0;
-                    }
-                }
-
-                if ($changed) {
+                if ($this->applyLanguageFile($languageFile)) {
+                    $changes = true;
                     logEvent("Translations updated for $piName language $I18N->language");
                 }
                 SaveConfig($configKey, $modified);
+            }
+        }
+
+        if (defined('CUSTOM_TRANSLATIONS_DIR')) {
+            $languageFile = sprintf('%s/translations_%s.php', CUSTOM_TRANSLATIONS_DIR, $I18N->language);
+
+            if (file_exists($languageFile)) {
+                $configKey = sprintf('custom_translations_%s', $I18N->language);
+                $lastUpdate = getConfig($configKey);
+                $modified = filemtime($languageFile);
+
+                if ($changes || $lastUpdate == '' || $lastUpdate < $modified) {
+                    if ($this->applyLanguageFile($languageFile)) {
+                        logEvent("Custom translations updated for language $I18N->language");
+                    }
+                    SaveConfig($configKey, $modified);
+                }
             }
         }
     }
@@ -297,5 +285,44 @@ END;
         if ($changed) {
             $phpmailer->Body = $dom->saveHTML();
         }
+    }
+
+    private function applyLanguageFile($languageFile)
+    {
+        global $I18N, $tables;
+
+        $changed = false;
+        $translations = require $languageFile;
+
+        foreach ($translations as $t) {
+            /*
+             * Add translation if it does not already exist
+             */
+            $original = sql_escape($t[0]);
+            $translation = sql_escape($t[1]);
+            $query = <<<END
+                INSERT IGNORE INTO {$tables['i18n']}
+                (lan, original, translation)
+                VALUES ('$I18N->language', '$original', '$translation')
+END;
+            Sql_Query($query);
+
+            if (Sql_Affected_Rows() > 0) {
+                $changed = true;
+            } else {
+                /*
+                 * Update translation if it has changed
+                 */
+                $query = <<<END
+                    UPDATE {$tables['i18n']}
+                    SET translation = '$translation'
+                    WHERE lan = '$I18N->language' AND original = '$original' AND translation != '$translation'
+END;
+                Sql_Query($query);
+                $changed = $changed || Sql_Affected_Rows() > 0;
+            }
+        }
+
+        return $changed;
     }
 }

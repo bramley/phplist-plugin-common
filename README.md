@@ -49,6 +49,7 @@ For guidance on using the plugin see the plugin's page within the phplist docume
 ## Version history ##
 
     version         Description
+    3.36.0+20261126 Allow plugins language texts to be customised
     3.35.6+20260728 Add methods to FrontendTranslator
     3.35.5+20260726 Allow extra headers to be passed to the serveFile() method of FileServer
     3.35.4+20260517 Add setting to order list categories alphabetically or by position

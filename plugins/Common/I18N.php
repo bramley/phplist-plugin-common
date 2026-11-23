@@ -56,6 +56,10 @@ class I18N
         $pluginDir = $pi ? $pi->coderoot : $this->pluginDir();
         $this->lan = $this->loadLanguageFile($this->languageDir($pluginDir));
         $this->lan += $this->loadLanguageFile($this->languageDir($plugins['CommonPlugin']->coderoot));
+
+        if (defined('CUSTOM_TRANSLATIONS_DIR')) {
+            $this->lan = array_merge($this->lan, $this->loadLanguageFile(CUSTOM_TRANSLATIONS_DIR . '/'));
+        }
     }
 
     /**

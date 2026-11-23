@@ -49,6 +49,15 @@ class FrontendTranslator
         $this->language = $language;
         $this->languageCode = $this->languageToCode($language);
         $this->translations = require $require;
+
+        if (defined('CUSTOM_TRANSLATIONS_DIR')) {
+            $custom = CUSTOM_TRANSLATIONS_DIR . "/frontend_$language.php";
+
+            if (file_exists($custom)) {
+                $customTranslations = require $custom;
+                $this->translations = array_merge($this->translations, $customTranslations);
+            }
+        }
     }
 
     /**

@@ -1,3 +1,8 @@
+version 3.36.0+20261126
+      Correct date format
+      Ensure that all languages in the texts directory are included in FrontendTranslator
+      Allow plugins language texts to be customised
+
 version 3.35.6+20260728
       Add methods to FrontendTranslator to convert php date format to IntlDateFormatter format and return the language code
 
