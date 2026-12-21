@@ -6,6 +6,7 @@ $finder = PhpCsFixer\Finder::create()
     ->exclude('plugins/CommonPlugin/vendor')
     ->exclude('plugins/CommonPlugin/images')
     ->exclude('plugins/CommonPlugin/lan')
+    ->exclude('plugins/CommonPlugin/PEAR')
     ->exclude('tests')
     ->notPath(['.tpl.php'])
 ;

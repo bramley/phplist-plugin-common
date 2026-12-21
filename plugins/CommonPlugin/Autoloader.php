@@ -44,7 +44,10 @@ function CommonPlugin_Autoloader_main()
             $loader->addClassMap($piClassMap);
         }
     }
-
+    // Use local recent version of PEAR classes with older versions of phplist
+    if (version_compare('10.45', PCRE_VERSION) <= 0 && version_compare(VERSION, '3.7.0') <= 0) {
+        set_include_path($plugins['CommonPlugin']->coderoot . 'PEAR' . PATH_SEPARATOR . get_include_path());
+    }
     // autoload function to make the legacy CommonPlugin_xxx classes aliases of the namespaced classes
     spl_autoload_register(
         function ($classname) {

@@ -1,3 +1,6 @@
+version 3.36.1+20261222
+      Use local recent version of Net_URL2 class when required for PCRE and using an old version of phplist
+
 version 3.36.0+20261126
       Correct date format
       Ensure that all languages in the texts directory are included in FrontendTranslator

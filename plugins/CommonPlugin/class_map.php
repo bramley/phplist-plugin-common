@@ -3,6 +3,7 @@
 $pluginsDir = dirname(__DIR__);
 
 return [
+    'Net_URL2' => $pluginsDir . '/CommonPlugin/PEAR/Net/URL2.php',
     'phpList\plugin\Common\BaseController' => $pluginsDir . '/Common/BaseController.php',
     'phpList\plugin\Common\BrowserContext' => $pluginsDir . '/Common/Context.php',
     'phpList\plugin\Common\Cache' => $pluginsDir . '/Common/Cache.php',
